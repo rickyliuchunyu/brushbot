@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#faf9f5">
+  <meta name="description" content="BrushBot, an HKUST final year project exploring magnetic tactile sensing for robotic calligraphy. Watch PenScope, replay robot motion and explore measured stroke signals.">
+  <title>BrushBot — Robotic Calligraphy · HKUST</title>
+  <link rel="icon" href="assets/seal.svg">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="assets/trajectories.js"></script>
+  <script defer src="assets/signals.js"></script>
+  <script defer src="site.js"></script>
+</head>
+<body>
+<svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <symbol id="external" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+  <symbol id="down" viewBox="0 0 24 24"><path d="M12 3v18m-8-8 8 8 8-8"/></symbol>
+  <symbol id="play" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M5.5 4.5Q5.5 2 8 3.5l13 7q2.5 1.5 0 3l-13 7Q5.5 22 5.5 19.5Z"/></symbol>
+  <symbol id="repeat" viewBox="0 0 24 24"><path d="M3.5 4v6h6M4 9a8.5 8.5 0 1 1 0 6"/></symbol>
+  <symbol id="github" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 .8a11.5 11.5 0 0 0-3.64 22.4c.58.11.79-.25.79-.55v-2.13c-3.2.69-3.87-1.35-3.87-1.35-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.16.08 1.76 1.19 1.76 1.19 1.02 1.75 2.69 1.24 3.35.95.1-.74.4-1.24.73-1.53-2.55-.29-5.24-1.28-5.24-5.69a4.45 4.45 0 0 1 1.19-3.09c-.12-.29-.52-1.46.11-3.04 0 0 .97-.31 3.17 1.18a10.95 10.95 0 0 1 5.76 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.58.23 2.75.11 3.04a4.45 4.45 0 0 1 1.19 3.09c0 4.42-2.69 5.39-5.25 5.68.41.36.78 1.06.78 2.14v3.12c0 .31.21.67.8.55A11.5 11.5 0 0 0 12 .8Z"/></symbol>
+</svg>
+<header>
+  <div class="wrap mast">
+    <a class="brand" href="#overview"><img src="assets/seal.svg" alt="">BrushBot</a>
+    <nav id="navigation" aria-label="Sections">
+      <a href="#overview" aria-current="location" data-zh="概览">Overview</a>
+      <a href="#demo" data-zh="演示">Demo</a>
+      <a href="#system" data-zh="系统">System</a>
+      <a href="#results" data-zh="实验结果">Results</a>
+      <a href="#team" data-zh="团队">Team</a>
+    </nav>
+    <div class="tools">
+      <button id="language" lang="zh-CN">中文</button>
+      <a class="repo" href="https://github.com/HappyEthan/FYP" aria-label="GitHub"><svg><use href="#github"/></svg><span>GitHub</span><svg><use href="#external"/></svg></a>
+      <button id="menu" aria-label="Menu" aria-controls="navigation" aria-expanded="false"><i></i><i></i></button>
+    </div>
+  </div>
+</header>
+<main>
+  <section id="overview">
+    <figure class="hero-art">
+      <img src="assets/brushbot.webp" width="1536" height="1024" fetchpriority="high" alt="Concept illustration of a robotic wrist holding a bamboo brush through a sweeping ink stroke.">
+      <a class="hotspot arm" href="#system" data-panel="2"><i></i><svg viewBox="0 0 120 74" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0L67 74H120"/></svg><span data-zh="六轴机械臂">6-axis robot arm</span></a>
+      <a class="hotspot brush" href="#system" data-panel="0"><i></i><span data-zh="磁触觉毛笔">Tactile brush</span></a>
+      <figcaption data-zh="概念效果图">Concept render</figcaption>
+    </figure>
+    <div class="wrap">
+      <div class="hero-text">
+        <div class="eyebrow"><span data-zh="香港科技大学">HKUST</span><b>/</b><span data-zh="毕业设计">Final Year Project</span></div>
+        <h1><span data-zh="磁触觉">Robotic</span><br><em data-zh="书法机器人">Calligraphy</em><span class="dot">.</span></h1>
+        <p data-zh="我们用磁传感器记录笔毫接触纸面时的弯曲变化，让机械臂在书写过程中根据触觉反馈调整提按。">We use magnetic tactile feedback to sense how a brush bends against paper and guide a robot’s strokes.</p>
+        <div class="actions">
+          <a class="primary" href="#demo" id="watch"><svg><use href="#play"/></svg><span data-zh="观看演示">Watch demo</span><small>0:25</small></a>
+          <a class="more" href="#system"><span data-zh="探索系统">Explore system</span><svg><use href="#down"/></svg></a>
+        </div>
+        <a href="#team" class="authors">LIU Chunyu <i></i> CHEN Yu Sum <i></i> CHEN Yanguang</a>
+      </div>
+    </div>
+  </section>
+  <section id="demo" class="wrap section demo">
+    <div class="movie">
+      <video id="recording" controls playsinline preload="metadata" poster="assets/demo.jpg" aria-label="PenScope V2.5 screen recording" aria-describedby="demo-intro" width="1280" height="728" src="assets/penscope.mp4"></video>
+      <button id="playDemo" aria-label="Play PenScope demo" hidden><svg><use href="#play"/></svg></button>
+    </div>
+    <div class="demo-text">
+      <div class="kicker"><b>01</b><span data-zh="实际演示">Demonstration</span></div>
+      <h2 data-zh="用 PenScope 写字">PenScope in action</h2>
+      <p id="demo-intro" data-zh="提起笔，屏幕上的墨迹就停了。PenScope V2.5 结合相机跟踪、笔杆姿态和笔头磁场变化，实时估算手写轨迹。">Watch the trace break as the writer lifts the brush. PenScope V2.5 combines camera tracking, brush orientation and magnetic readings to estimate the tip’s path in real time.</p>
+      <div class="chapters">
+        <button data-start="0"><svg><use href="#play"/></svg><time>00:00</time><span data-zh="书写「王」字">Writing the character 王</span></button>
+        <button data-start="18.6"><svg><use href="#play"/></svg><time>00:19</time><span data-zh="一笔画圆">Drawing a continuous circle</span></button>
+      </div>
+      <details class="method">
+        <summary data-zh="笔尖位置是如何估算的？">How does the tip tracking work?</summary>
+        <p data-zh="俯视相机跟踪笔尾白点，软件根据笔杆朝向和笔长推算笔尖位置。磁信号决定何时落墨。重按时笔毫会铺开，因此轨迹可能偏离实际接触中心。">An overhead camera follows a white marker on the handle. PenScope projects the brush axis onto the page using the measured orientation and brush length. Magnetic readings trigger the trace. When bristles spread, this estimate can miss the center of contact.</p>
+        <p data-zh="软件支持悬空归零、背景磁场补偿、USB 快照记录和传感器回放。录屏中显示的 100 Hz 是快照频率，各传感器的更新频率不同。">The software supports zeroing in air, background-field compensation, USB logging and sensor replay. The 100 Hz display refers to snapshots. Individual sensors update at different rates.</p>
+      </details>
+      <a class="source" href="https://github.com/HappyEthan/FYP/blob/68725c42730dd0bd3b186fdba6131ed384a287c9/docs/04-monitor/design/system-design.md" data-zh="数采平台设计">Read the sensing design</a>
+    </div>
+  </section>
+  <section id="system" class="soft">
+    <div class="wrap section">
+      <div class="kicker"><b>02</b><span data-zh="系统设计">System design</span></div>
+      <h2 data-zh="从笔毫形变到机械臂运动">From bristles to robot motion</h2>
+      <div class="split system-grid">
+        <div class="accordion">
+          <article>
+            <h3><button aria-expanded="true" aria-controls="hardware"><span data-zh="磁触觉毛笔">Magnetic sensing</span></button></h3>
+            <div id="hardware">
+              <p data-zh="笔毫带动内部的磁性触角弯曲，笔头传感器测量磁场变化。笔杆上的第二颗 MLX90393 提供环境磁场参考，LSM6DSOX 惯性测量单元记录笔杆运动。">A magnetic probe bends with the bristles. One MLX90393 sensor reads the field near the tip, while a second measures the background field. An LSM6DSOX inertial unit tracks brush motion.</p>
+              <p data-zh="我们将 ESP32-S3 和传感电路集成在 11 × 40 mm 四层板上。一次短时 USB 测试以 333.01 Hz 连续接收 6,327 帧笔头数据，序号无跳变。">The electronics fit on an 11 × 40 mm four-layer board. In a short USB test, the ESP32-S3 streamed 6,327 tip frames at 333.01 Hz with no sequence gaps.</p>
+              <details class="method">
+                <summary data-zh="从圆板到长条板">How the board evolved</summary>
+                <p data-zh="我们用笔杆内的四层长条板替代了早期圆板。两颗磁传感器各用一路 I²C，惯性测量单元通过 SPI 通信。设计规则检查无报错，27 条网络全部连通。">We replaced the early circular design with a narrow board inside the handle. Each magnetic sensor has its own I²C bus, and the inertial unit uses SPI. The design passed rule checks with all 27 nets connected.</p>
+                <a class="source" href="https://github.com/HappyEthan/FYP/blob/68725c42730dd0bd3b186fdba6131ed384a287c9/hardware/pen_sensor_strip_v1/verification/20261105_vsys/README.md" data-zh="设计验证记录">Design checks</a>
+              </details>
+              <a class="source" href="https://github.com/HappyEthan/FYP/blob/68725c42730dd0bd3b186fdba6131ed384a287c9/hardware/pen_sensor_strip_v1/README.md" data-zh="电路板设计">Board design</a>
+              <a class="source" href="https://github.com/HappyEthan/FYP/blob/68725c42730dd0bd3b186fdba6131ed384a287c9/firmware/pen_strip_teammate/README.md" data-zh="USB 固件">USB firmware</a>
+            </div>
+          </article>
+          <article>
+            <h3><button aria-expanded="false" aria-controls="bench"><span data-zh="XZ 实验平台">X–Z test bench</span></button></h3>
+            <div id="bench" hidden>
+              <p data-zh="如何在改变下压深度时保持水平运动一致？我们用双轴平台编排下压、平移与抬起，先记录空载基线，再同步保存磁场原始值、校正值和电机脉冲数。">To study contact at different heights, we built a two-axis workbench that sequences presses, sweeps and lifts. It logs raw and baseline-corrected magnetic readings alongside motor pulse counts.</p>
+              <p data-zh="桌面程序支持手动点动和重复执行动作序列。图中展示模拟模式，脉冲数表示运动指令。">The desktop console supports manual jogging and repeatable motion sequences. Its preview shows simulated operation. Pulse counts describe the commanded motion.</p>
+              <a class="source" href="https://github.com/HappyEthan/FYP/blob/68725c42730dd0bd3b186fdba6131ed384a287c9/hardware/xz-control/README.md" data-zh="实验平台与固件">Workbench and firmware</a>
+            </div>
+          </article>
+          <article>
+            <h3><button aria-expanded="false" aria-controls="robot"><span data-zh="机械臂控制与仿真">Robot control &amp; simulation</span></button></h3>
+            <div id="robot" hidden>
+              <p data-zh="Elfin5 六轴机械臂沿规划路线移动。前馈查找表给出起始高度，比例积分控制器根据目标和实测磁响应的偏差，在限定范围内修正高度。">The six-axis Elfin5 follows a planned path. A lookup table sets the initial brush height, then a proportional–integral controller makes bounded height corrections using the magnetic tracking error.</p>
+              <p data-zh="我们还在 MuJoCo 中建立了机械臂、纸面与柔性触角模型，用于排查运动和接触问题。仿真磁场量值仍需实物标定。">We also modelled the arm, paper and flexible probe in MuJoCo to inspect motion and contact. The simulated magnetic response still needs physical calibration.</p>
+              <a class="source" href="https://github.com/HappyEthan/FYP/blob/68725c42730dd0bd3b186fdba6131ed384a287c9/docs/02-robot-control/README.md" data-zh="控制方法">Control method</a>
+              <a class="source" href="https://github.com/HappyEthan/FYP/blob/68725c42730dd0bd3b186fdba6131ed384a287c9/docs/02-robot-control/simulation/README.md" data-zh="仿真模型">MuJoCo model</a>
+            </div>
+          </article>
+        </div>
+        <div class="technical">
+          <figure>
+            <div class="board"><img loading="lazy" src="assets/pcb.png" alt="Gerber preview of both sides of the sensor PCB"></div>
+            <figcaption><span data-zh="传感板正反面 · Gerber 预览">Sensor board · Gerber artwork</span><a class="source" href="assets/pcb.png" target="_blank" data-zh="查看原图">Full size</a></figcaption>
+          </figure>
+          <figure hidden>
+            <img loading="lazy" src="assets/workbench.png" alt="X–Z workbench interface in simulated mode">
+            <figcaption><span data-zh="动作编排 · 模拟模式">Motion sequencer · Simulation</span><a class="source" href="assets/workbench.png" target="_blank" data-zh="查看原图">Full size</a></figcaption>
+          </figure>
+          <figure hidden>
+            <img loading="lazy" src="assets/elfin.png" alt="Elfin5 arm rendered using the repository’s simulation meshes">
+            <figcaption><span data-zh="Elfin5 仿真模型">Elfin5 · Simulation model</span><a class="source" href="https://github.com/HappyEthan/FYP/blob/68725c42730dd0bd3b186fdba6131ed384a287c9/src/brushbot/simulation/assets/elfin5/NOTICE.md">Han’s Robot</a></figcaption>
+          </figure>
+        </div>
+      </div>
+      <div class="split planning">
+        <div class="viewer">
+          <div class="glyphs" aria-label="Characters"></div>
+          <svg class="grid" viewBox="0 0 120 120" role="img" aria-label="Stroke order and geometry">
+            <path class="guides" d="M0 0L120 120M120 0L0 120M60 0V120M0 60H120"/>
+            <g id="trace" transform="translate(10 10)"></g>
+          </svg>
+          <div class="transport"><button id="replay"><svg><use href="#repeat"/></svg><span data-zh="回放">Replay</span></button><input id="progress" type="range" min="0" max="1000" value="1000" aria-label="Stroke progress"><output id="count" for="progress"></output></div>
+        </div>
+        <div>
+          <div class="eyebrow" data-zh="交互轨迹">Interactive replay</div>
+          <h2 data-zh="逐笔回放">Stroke by stroke</h2>
+          <p data-zh="StrokePlan 为每一笔指定路径、时间和目标磁响应。我们从字形图像提取中心线，建立了涵盖 28 类笔画、38 种写法的模板库。">StrokePlan specifies where the brush moves, when it moves and the magnetic response it should follow. We extracted centerlines from character images and built 38 templates across 28 stroke types.</p>
+          <div class="trace-note" aria-live="polite"><h3 id="pathTitle"></h3><p id="pathInfo"></p></div>
+          <a class="source" id="pathSource" data-zh="轨迹数据">Trajectory data</a>
+          <a class="source" href="https://github.com/HappyEthan/FYP/blob/68725c42730dd0bd3b186fdba6131ed384a287c9/docs/03-strokeplan/stroke-library/README.md" data-zh="笔画模板库">Template library</a>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section id="results">
+    <div class="wrap section">
+      <div class="kicker"><b>03</b><span data-zh="实验结果">Results</span></div>
+      <h2 data-zh="实验告诉了我们什么？">What the experiments show</h2>
+      <div class="findings">
+        <article><strong>196</strong><h3 data-zh="真机实验记录">Robot runs logged</h3>
+          <p data-zh="截至 10 月，21 组实验中有 182 次完成、14 次未完成。两次完整书写「中」字时，第二笔的路径相同，磁响应却有明显差别。">The October archive covers 21 groups, with 182 completed runs and 14 incomplete. In two full runs of 中, the same second-stroke path produced different magnetic responses.</p>
+          <a class="source" href="https://github.com/HappyEthan/FYP/blob/d904ac9578bde94a2cae5a23d72828258996d474/runs/brush2/2026-09-25/11_中字连续方向姿态/analysis/第8次与第9次对比/analysis.md" data-zh="整字对比">Compare both runs</a>
+        </article>
+        <article><strong>10.67 <small>µT</small></strong><h3 data-zh="PI 控制平均绝对误差">Mean absolute error with PI</h3>
+          <p data-zh="在 30 秒的阶跃目标试验中，比例控制的磁响应平均绝对误差为 16.68 µT，比例积分控制为 10.67 µT。每种方法仅两次，且先做比例控制，顺序可能影响结果。">On a 30-second stepped target, magnetic tracking error averaged 16.68 µT with proportional control and 10.67 µT with PI. We ran two trials each, always testing P first, so order may have influenced the result.</p>
+          <a class="source" href="https://github.com/HappyEthan/FYP/blob/68725c42730dd0bd3b186fdba6131ed384a287c9/docs/90-other/system-evaluation/实验清单.md#g10" data-zh="查看实验条件">Experimental protocol</a>
+        </article>
+        <article><strong>208<small> / 210</small></strong><h3 data-zh="正确分类的笔画">Strokes classified correctly</h3>
+          <p data-zh="模型融合磁响应的幅值和方向，在 30 次机器人实验中逐次留一验证。任务是区分七类已分段笔画，尚未测试对不同书写者的泛化能力。">Combining magnetic magnitude and direction distinguished seven pre-segmented stroke classes in leave-one-run-out tests across 30 robot runs. Generalization to human writers remains open.</p>
+          <a class="source" href="https://github.com/HappyEthan/FYP/blob/91131e174d04e5ffa670dd388fb648efc129d36d/outputs/stroke_classifier/tasks/20261110-181201-6695e34d/report.md" data-zh="分类实验报告">Classification report</a>
+        </article>
+      </div>
+      <div class="signals">
+        <h3 data-zh="对照笔画与磁响应">Compare stroke signals</h3>
+        <p data-zh="选择笔画，拖动时间轴，对照机器人指令位置与实测磁场变化。数据来自同一次实验，XY 路径分别缩放。">Choose a stroke and move through time to compare commanded motion with the measured field. All seven examples come from one robot run. Each path is scaled to fit.</p>
+        <div id="strokes" aria-label="Stroke types"></div>
+        <div class="charts">
+          <figure>
+            <figcaption><span data-zh="指令路径">Commanded XY</span></figcaption>
+            <svg viewBox="0 0 110 110" aria-label="Commanded motion" role="img" id="xy"><g transform="translate(5 5)"><path/><circle r="3.5"/></g></svg>
+          </figure>
+          <figure>
+            <figcaption><span data-zh="磁响应">Magnetic response</span> · |ΔBxy| <output id="reading"></output></figcaption>
+            <div class="plot">
+              <div class="axis"><span>450 µT</span><span>300</span><span>150</span><span>0</span></div>
+              <svg viewBox="0 0 600 180" preserveAspectRatio="none" id="wave" aria-label="Measured magnetic field over time" role="img">
+                <path class="rules" d="M0 0H600M0 60H600M0 120H600M0 180H600"/>
+                <path class="signal-line"/><path id="cursor" d="M0 0V180"/>
+              </svg>
+              <i id="sample"></i>
+            </div>
+            <div class="signal-range"><output id="instant"></output><input id="time" aria-label="Sensor time" type="range" min="0" max="119" value="60"><output id="duration"></output></div>
+          </figure>
+        </div>
+        <a class="source" href="https://github.com/HappyEthan/FYP/blob/91131e174d04e5ffa670dd388fb648efc129d36d/outputs/stroke_classifier/tasks/20261110-181201-6695e34d/sample_audit.json" data-zh="样本与分段记录">View sample records</a>
+        <details class="method">
+          <summary data-zh="分类方法对照与新数据测试">Feature comparison and follow-up tests</summary>
+          <p data-zh="单独使用幅值或方向时，两个模型分别正确识别了 205/210 笔。融合这两类特征后，模型正确识别了 208 笔。在相同流程下补测三次，21 笔均分类正确。这次小规模复测与交叉验证分开统计。">Magnitude alone and direction alone each classified 205 of 210 strokes correctly. Combining the two gave 208. In a separate, small follow-up under the same protocol, the model classified all 21 strokes from three additional robot runs correctly.</p>
+          <a class="source" href="https://github.com/HappyEthan/FYP/blob/91131e174d04e5ffa670dd388fb648efc129d36d/outputs/stroke_classifier/tasks/20261110-181201-6695e34d/models/1557030a51bd/tests/20261110-191732-0dda68.json" data-zh="新数据结果">Follow-up data</a>
+        </details>
+      </div>
+      <aside>
+        <h3 data-zh="下一步：标定与复现">Next steps in calibration</h3>
+        <div>
+          <p data-zh="八次独立测试表明，同一套标定参数在不同方向上未能产生稳定一致的磁响应。磁场变化反映笔毫形变，不能直接换算成接触力或笔画宽度。下一步将分方向重复加载与卸载，并将每次实验与纸面墨迹对应。">In eight independent trials, a single calibration failed to give consistent responses across directions. The field reflects brush deformation, but it cannot tell us force or ink width directly. We plan to repeat loading and unloading across directions and pair each run with its ink trace.</p>
+          <a class="source" href="https://github.com/HappyEthan/FYP/blob/68725c42730dd0bd3b186fdba6131ed384a287c9/docs/90-other/system-evaluation/实验清单.md#g17" data-zh="独立验证记录">Calibration trials</a>
+        </div>
+      </aside>
+    </div>
+  </section>
+  <section id="team" class="wrap section">
+    <div class="kicker"><b>04</b><span data-zh="项目团队">Project team</span></div>
+    <h2><span>LIU Chunyu</span><i></i><span>CHEN Yu Sum</span><i></i><span>CHEN Yanguang</span></h2>
+    <p data-zh="基于磁触觉反馈的书法书写系统">A Calligraphy Writing System Based on Magnetic Tactile Feedback</p>
+    <p data-zh="香港科技大学 · 电子与计算机工程学系毕业设计 · 指导教师 SHEN Yajing">HKUST · Electronic &amp; Computer Engineering Final Year Project · Supervised by SHEN Yajing</p>
+  </section>
+</main>
+<footer class="wrap">
+  <a class="brand" href="#overview"><img src="assets/seal.svg" alt="">BrushBot</a>
+  <a class="source" href="https://github.com/HappyEthan/FYP/blob/68725c42730dd0bd3b186fdba6131ed384a287c9/docs/README.md" data-zh="项目文档">Documentation</a>
+  <a class="source" href="https://github.com/HappyEthan/FYP">GitHub</a>
+  <a class="up" href="#overview"><span data-zh="回到顶部">Back to top</span><svg><use href="#down"/></svg></a>
+</footer>
+</body>
+</html>
